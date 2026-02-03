@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrimeCore Digital | Free Website Health Check</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-container">
+    <div class="logo">PrimeCore Digital</div>
+    <div class="nav-toggle" id="navToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <nav>
+      <ul id="navMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="contact.html" class="cta-btn">Contact Us</a>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" style="min-height:60vh">
+    <div class="hero-content">
+    <h1>Let Us Do a Website Health Check For You</h1>
+       <p>Submit your website details below and we’ll provide a <strong>free evaluation</strong> highlighting any performance, usability, or functional issues.</p>
+    </div>
+  </section>
+
+<!-- FORM SECTION -->
+<section class="section fade-up" style="max-width:700px;margin:auto;">
+  <form id="healthForm" class="contact-form" style="display:flex;flex-direction:column;gap:20px;padding:40px;background:rgba(255,255,255,0.06);border-radius:20px;backdrop-filter:blur(16px);box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <input type="url" name="website" placeholder="Website URL" required>
+    <textarea name="message" placeholder="Additional Comments (Optional)" rows="5"></textarea>
+    <button type="submit" class="cta-btn">Request Health Check</button>
+    <p id="healthMessage" style="text-align:center;font-weight:600;"></p>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  &copy; 2026 PrimeCore Digital. All Rights Reserved.
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+// =============================
+// AJAX FORM SUBMISSION
+// =============================
+const healthForm = document.getElementById('healthForm');
+const healthMessage = document.getElementById('healthMessage');
+
+if(healthForm){
+  healthForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const formData = new FormData(healthForm);
+
+    fetch('contact-smtp.php', { // backend script
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      if(data.success){
+        healthMessage.style.color = '#00c6ff';
+        healthMessage.textContent = data.message;
+        healthForm.reset();
+      } else {
+        healthMessage.style.color = '#ff4c4c';
+        healthMessage.textContent = data.message;
+      }
+    })
+    .catch(err => {
+      healthMessage.style.color = '#ff4c4c';
+      healthMessage.textContent = 'Oops! Something went wrong.';
+    });
+  });
+}
+</script>
+</body>
+</html>
